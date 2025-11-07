@@ -3,7 +3,6 @@ public class ContaBancaria {
     private String titular;
     private int numeroDaConta;
     private double saldo;
-    private double valor;
 
     // Construtor
     public ContaBancaria(String titular, int numeroDaConta) {
@@ -36,12 +35,34 @@ public class ContaBancaria {
 
     // Métodos Obrigatorios
 
-    public void depositar() {
-        if (this.valor > 0) {
-            System.out.println("O Valor Atualizado é !" + valor);
+    public void depositar(double valor) {
+        if (valor > 0) {
+            this.saldo += valor;
+            System.out.println("O Valor Atualizado é: " + valor);
         } else {
-            System.out.println("O Valor já está ligado.");
+            System.out.println("O Valor está invalido.");
         }
+    }
+
+    public void exibirConta(){
+        System.out.println("O saldo atual é de: "+this.saldo);
+    }
+
+    public void Sacar( double valor){
+        if ( valor > 0){
+            this.saldo -= valor;
+            System.out.println("Sacou: " + valor);
+        }
+
+    }
+
+    // Exibir Informaçoes
+
+    public void ExibirInformações (){
+        System.out.println("----------------- ");
+        System.out.println("Nome do Cliente: " + this.titular);
+        System.out.println("Número da conta: " + this.numeroDaConta);
+        System.out.println("Saldo Atualizado do Cliente: " + this.saldo);
     }
 }
 
